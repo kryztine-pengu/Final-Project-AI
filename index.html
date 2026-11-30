@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Canteen Pre-Order</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<header class="top">
+  <h1>Canteen Pre-Order</h1>
+  <nav>
+    <button data-tab="menu" class="on">Menu</button>
+    <button data-tab="track">My order</button>
+    <button data-tab="staff">Staff</button>
+  </nav>
+  <button id="cartBtn" class="cart-btn">Cart <span id="cartCount">0</span></button>
+</header>
+
+<main>
+  <section id="tab-menu">
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search the menu" aria-label="Search the menu">
+      <div id="cats" class="chips"></div>
+    </div>
+    <div id="menuGrid" class="grid"></div>
+  </section>
+
+  <section id="tab-track" hidden>
+    <h2>Track your order</h2>
+    <form id="trackForm" class="inline">
+      <input id="trackCode" placeholder="Order number, e.g. C-0042" required>
+      <button class="btn">Check status</button>
+    </form>
+    <div id="trackResult"></div>
+  </section>
+
+  <section id="tab-staff" hidden>
+    <div id="staffLogin">
+      <h2>Staff sign-in</h2>
+      <form id="pinForm" class="inline"><input id="pin" type="password" placeholder="Staff PIN" required><button class="btn">Sign in</button></form>
+    </div>
+    <div id="staffPanel" hidden>
+      <section class="box addbox">
+        <h3>Add dish</h3>
+        <form id="dishForm" class="dish">
+          <label>Dish name <input id="dName" required maxlength="60"></label>
+          <label>Category <input id="dCat" list="catList" placeholder="Meals, Snacks…" maxlength="30"></label>
+          <datalist id="catList"></datalist>
+          <label>Price (₱) <input id="dPrice" type="number" min="1" step="0.5" required></label>
+          <label>Stock <input id="dStock" type="number" min="0" step="1" value="50" required></label>
+          <button class="btn">Add dish</button>
+        </form>
+      </section>
+
+      <div class="stats"><div><b id="stCount">0</b> orders today</div><div><b id="stSales">₱0</b> sales</div><button id="staffOut" class="link">Sign out</button></div>
+
+      <h3>Orders</h3>
+      <div class="toolbar">
+        <form id="oSearchForm" class="inline sm"><input id="oSearch" type="search" placeholder="Search order no., name, ID or item" aria-label="Search orders"><button class="btn">Search</button></form>
+        <div id="timeChips" class="chips" aria-label="Filter by pickup time"><button data-t="all" class="on">All times</button><button data-t="AM">AM pickups</button><button data-t="PM">PM pickups</button></div>
+      </div>
+      <h4>New orders <span class="count" id="cNew">0</span></h4><div id="ordNew" class="orders"></div>
+      <h4>Ongoing <span class="count" id="cOn">0</span></h4><div id="ordOn" class="orders"></div>
+      <h4>Finished <span class="count" id="cDone">0</span></h4><div id="ordDone" class="orders"></div>
+
+      <h3>Dishes</h3>
+      <div class="toolbar">
+        <form id="dSearchForm" class="inline sm"><input id="dSearch" type="search" placeholder="Search dishes" aria-label="Search dishes"><button class="btn">Search</button></form>
+      </div>
+      <div id="dishCats" class="chips"></div>
+      <div id="stockList"></div>
+    </div>
+  </section>
+</main>
+
+<aside id="drawer" class="drawer" aria-label="Cart">
+  <div class="drawer-head"><h2>Your cart</h2><button id="closeCart" class="link">Close</button></div>
+  <div id="cartLines"></div>
+  <div class="total-row"><span>Total</span><b id="cartTotal">₱0</b></div>
+  <form id="checkout">
+    <label>Full name <input id="fName" required maxlength="60"></label>
+    <label>Student / employee ID <input id="fId" required maxlength="30"></label>
+    <label>Preferred pickup time <input id="fTime" type="time" required></label>
+    <label>Note (optional) <input id="fNote" maxlength="60" placeholder="No onions, extra rice…"></label>
+    <fieldset class="pay"><legend>Payment method</legend>
+      <label><input type="radio" name="pay" value="Cash" checked> Cash</label>
+      <label><input type="radio" name="pay" value="GCash"> GCash</label></fieldset>
+    <p class="hint">Canteen hours: <span id="openHrs"></span>. You pay at the counter when you pick up, whichever method you choose.</p>
+    <p id="formErr" class="err" role="alert"></p>
+    <button class="btn wide" id="placeBtn">Place order</button>
+  </form>
+</aside>
+<div id="scrim" class="scrim" hidden></div>
+
+<div id="receipt" class="modal" hidden>
+  <div class="paper" id="paper"></div>
+  <div class="modal-actions"><button class="btn" onclick="window.print()">Print receipt</button><button class="btn ghost" id="closeReceipt">Close</button></div>
+</div>
+<div id="editModal" class="modal" hidden>
+  <div class="sheet">
+    <h3 id="eTitle"></h3>
+    <div id="eLines"></div>
+    <div class="inline"><select id="eAdd" aria-label="Dish to add"></select><button type="button" class="btn ghost" id="eAddBtn">Add item</button></div>
+    <label class="f">Pickup time <input id="eTime" type="time" required></label>
+    <label class="f">Note <input id="eNote" maxlength="60"></label>
+    <div class="total-row"><span>Total</span><b id="eTotal"></b></div>
+    <p id="eErr" class="err" role="alert"></p>
+    <div class="modal-actions"><button type="button" class="btn" id="eSave">Save changes</button><button type="button" class="btn ghost" id="eClose">Cancel</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
